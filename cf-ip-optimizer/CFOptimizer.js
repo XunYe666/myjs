@@ -192,7 +192,9 @@ var CFEngine = (function () {
  const P=f=>new Promise(r=>f(r));
  const ARG=String(typeof $argument==='undefined'?'':$argument).split('|');
  const PARAM_COUNT=(function(){var n=parseInt(String(ARG[0]||'').trim(),10);return Number.isFinite(n)&&n>=1&&n<=500?n:10})();
- const PARAM_RANGES=ARG.slice(1).join('|').trim();
+ const PLACEHOLDER_RANGES=/^(官方|无|none|official)$/i;
+ const PARAM_RANGES_RAW=ARG.slice(1).join('|').trim();
+ const PARAM_RANGES=PLACEHOLDER_RANGES.test(PARAM_RANGES_RAW)?'':PARAM_RANGES_RAW;
  const read=()=>{try{const s=JSON.parse($persistentStore.read(KEY)||'{}');if(!s||typeof s!=='object')return {};s.cfg=s.cfg||{};if(s.cfg.mode==='proxy'){s.status='stopped';s.running=false;s.queue=[];s.current=null;s.results=s.direct||[]}delete s.proxy;delete s.cfg.policy;s.cfg.mode='direct';return s}catch(_){return {}}};
  const save=s=>$persistentStore.write(JSON.stringify(s),KEY)!==false;
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -261,7 +263,7 @@ var CFEngine = (function () {
  }
  function reply(status,body,ct){$done({response:{status,headers:{'Content-Type':ct||'application/json; charset=utf-8','Cache-Control':'no-store, no-cache, must-revalidate','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"},body:typeof body==='string'?body:JSON.stringify(body)}})}
  const ORIGIN='http://cfoptimizer.invalid';
- const VER='3.8.0-xunye';
+ const VER='3.8.1-xunye';
  if(typeof $request==='undefined'){
   if(typeof $trigger!=='undefined'&&$trigger==='button')$notification.post('CF IP 优选工具（自填IP段版）','DIRECT 直连测速','点击打开工作台后点「开始优选」。不会后台自动测速。',{url:ORIGIN+'/?v='+VER});
   const s=read();
@@ -278,7 +280,8 @@ var CFEngine = (function () {
   if(method!=='POST'||h['x-cf-local']!=='1'||!['/api/start','/api/batch','/api/stop'].includes(path))return reply(403,{error:'请求被拒绝',type:method!=='POST'?'method-not-allowed':'missing-local-header',path,status:403,hint:'请从本机工作台页面操作'});
   const b=JSON.parse($request.body||'{}');
   if(path==='/api/start'){ console.log('START count='+b.count+' param='+PARAM_COUNT); if(s.status==='running'&&s.lastTick&&nowMs()-s.lastTick<15000)return reply(409,{error:'已有扫描在运行，请先停止或等它结束',type:'busy',status:409,hint:'等待进度或点停止后再开始'});
-   const inputRanges=typeof b.ranges==='string'?b.ranges.trim():'';
+   const inputRangesRaw=typeof b.ranges==='string'?b.ranges.trim():'';
+   const inputRanges=PLACEHOLDER_RANGES.test(inputRangesRaw)?'':inputRangesRaw;
    const rangesText=inputRanges||PARAM_RANGES;
    const cfg={mode:'direct',count:num(b.count,PARAM_COUNT,1,500),tries:num(b.tries,2,1,3),timeout:num(b.timeout,5,1,8),download:b.download!==false,family:['v4','v6','both'].includes(b.family)?b.family:'both',ranges:rangesText,rangesInput:inputRanges};
    let queue,updated,source;

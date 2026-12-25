@@ -25,7 +25,7 @@ https://raw.githubusercontent.com/XunYe666/myjs/main/cf-ip-optimizer/CF-IP-Optim
 - 多段用英文分号 `;` 分隔（也兼容空格、中文分号、逗号），如 `104.16.0.0/13;172.64.0.0/13`
 - 支持 IPv4 与 IPv6，可混填；地址族选 IPv4 只抽 v4 段，选 IPv6 只抽 v6 段
 - 单个 IP 写 `/32`，如 `1.2.3.4/32`（不写前缀也可以）
-- **留空 = 用 Cloudflare 官方 IP 段**（和原版一样，脚本自动拉取官网段）
+- **模块参数默认填「官方」= 用 Cloudflare 官方 IP 段**（和原版一样，脚本自动拉取官网段）；想自填就把「官方」替换成段。工作台输入框留空同样是官方段
 
 规则说明：
 
@@ -36,9 +36,9 @@ https://raw.githubusercontent.com/XunYe666/myjs/main/cf-ip-optimizer/CF-IP-Optim
 
 ## 与原版的区别
 
-| | 原版 v3.7.3 | 本版 v3.8.0-xunye |
+| | 原版 v3.7.3 | 本版 v3.8.1-xunye |
 | --- | --- | --- |
-| IP 段来源 | 只能 Cloudflare 官方段 | 可自填，留空才用官方段 |
+| IP 段来源 | 只能 Cloudflare 官方段 | 可自填，填「官方」/留空才用官方段 |
 | 模块参数 | 只有「数量」 | 「数量」+「IP段」 |
 | 工作台 | 无段输入 | 有「自定义 IP 段」输入框 |
 | 测速方式 | DIRECT 直连 | 不变 |
