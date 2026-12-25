@@ -16,7 +16,7 @@ https://raw.githubusercontent.com/XunYe666/myjs/main/cf-ip-optimizer/CF-IP-Optim
 
 两个地方都能填，**工作台填写优先于模块参数**：
 
-1. **模块参数「IP段」**：安装/编辑模块时填，作为默认值。
+1. **模块参数「自定义段」**：安装/编辑模块时填，作为默认值。
 2. **网页工作台「自定义 IP 段」输入框**：每次扫描前改，页面会回填上次填的或模块参数。
 
 格式：
@@ -36,10 +36,10 @@ https://raw.githubusercontent.com/XunYe666/myjs/main/cf-ip-optimizer/CF-IP-Optim
 
 ## 与原版的区别
 
-| | 原版 v3.7.3 | 本版 v3.8.1-xunye |
+| | 原版 v3.7.3 | 本版 v3.8.2-xunye |
 | --- | --- | --- |
 | IP 段来源 | 只能 Cloudflare 官方段 | 可自填，填「官方」/留空才用官方段 |
-| 模块参数 | 只有「数量」 | 「数量」+「IP段」 |
+| 模块参数 | 只有「数量」 | 「数量」+「自定义段」 |
 | 工作台 | 无段输入 | 有「自定义 IP 段」输入框 |
 | 测速方式 | DIRECT 直连 | 不变 |
 

@@ -263,7 +263,7 @@ var CFEngine = (function () {
  }
  function reply(status,body,ct){$done({response:{status,headers:{'Content-Type':ct||'application/json; charset=utf-8','Cache-Control':'no-store, no-cache, must-revalidate','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"},body:typeof body==='string'?body:JSON.stringify(body)}})}
  const ORIGIN='http://cfoptimizer.invalid';
- const VER='3.8.1-xunye';
+ const VER='3.8.2-xunye';
  if(typeof $request==='undefined'){
   if(typeof $trigger!=='undefined'&&$trigger==='button')$notification.post('CF IP 优选工具（自填IP段版）','DIRECT 直连测速','点击打开工作台后点「开始优选」。不会后台自动测速。',{url:ORIGIN+'/?v='+VER});
   const s=read();
