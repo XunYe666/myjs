@@ -9,8 +9,8 @@
 CF 优选测速 = title="CF 优选测速",content="点按钮开始：测速+验证+自动上传",style=info,script-name=cfspeed-panel,update-interval=5
 
 [Script]
-cfspeed-dns = type=dns,script-path=https://raw.githubusercontent.com/XunYe666/myjs/main/cf-speedtest/CFSpeedTest-dns.js,script-update-interval=86400,engine=jsc,timeout=3
-cfspeed-panel = type=generic,script-path=https://raw.githubusercontent.com/XunYe666/myjs/main/cf-speedtest/CFSpeedTest.js,script-update-interval=86400,engine=jsc,timeout=300,argument="{{{后台密码}}}|{{{候选数量}}}"
+cfspeed-dns = type=dns,script-path=https://raw.githubusercontent.com/XunYe666/myjs/50c34831ef0af31a19bc576a595e7d12affdf31d/cf-speedtest/CFSpeedTest-dns.js,script-update-interval=86400,engine=jsc,timeout=3
+cfspeed-panel = type=generic,script-path=https://raw.githubusercontent.com/XunYe666/myjs/50c34831ef0af31a19bc576a595e7d12affdf31d/cf-speedtest/CFSpeedTest.js,script-update-interval=86400,engine=jsc,timeout=300,argument="{{{后台密码}}}|{{{候选数量}}}"
 
 [Host]
 speed.cloudflare.com = script:cfspeed-dns
