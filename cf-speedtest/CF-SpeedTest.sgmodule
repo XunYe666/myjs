@@ -1,0 +1,20 @@
+#!name=CF 优选测速（模块版）
+#!desc=面板点一下：从 172.64.53.0/24、108.162.198.0/24、172.64.229.0/24 三段抽候选，逐个直连测延迟和下载速度，再逐个验证 Worker（403 淘汰），选出 10 个（每段至少 1 个）自动上传 CF 节点后台覆盖上次结果。JS 环境发不了 WebSocket 升级，Worker 验证是普通请求近似，精度不如 Python 版真握手；测速期间 speed.cloudflare.com 与 Worker 域名会被临时钉到候选 IP，结束后自动恢复。
+#!version=v1.0.0
+#!author=XunYe666
+#!arguments=后台密码:请填后台密码,候选数量:90
+#!arguments-desc=【后台密码】\nCF 节点项目后台（edgetunnel）管理员密码，填了才会自动上传到「自定义优选」；不填只测速、结果显示在面板。密码只存在你手机的模块参数里。\n\n【候选数量】\n三段合计抽多少个候选 IP 测延迟，默认 90（每段 30 个），可填 30 到 300。越大越慢：90 个大约跑 1 到 3 分钟，面板按钮点完请等通知，不要重复点。
+
+[Panel]
+CF 优选测速 = title="CF 优选测速",content="点按钮开始：测速+验证+自动上传",style=info,script-name=cfspeed-panel,update-interval=5
+
+[Script]
+cfspeed-dns = type=dns,script-path=https://raw.githubusercontent.com/XunYe666/myjs/main/cf-speedtest/CFSpeedTest-dns.js,script-update-interval=86400,engine=jsc,timeout=3
+cfspeed-panel = type=generic,script-path=https://raw.githubusercontent.com/XunYe666/myjs/main/cf-speedtest/CFSpeedTest.js,script-update-interval=86400,engine=jsc,timeout=300,argument="{{{后台密码}}}|{{{候选数量}}}"
+
+[Host]
+speed.cloudflare.com = script:cfspeed-dns
+vss6.xunye8.dpdns.org = script:cfspeed-dns
+
+[Rule]
+DOMAIN,speed.cloudflare.com,DIRECT
